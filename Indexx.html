@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 2026–2027 1099 Tax Surprise Estimator — QuarterSafe US</title>
+  <meta name="description" content="Free 100% private 2026-2027 US 1099 self-employment tax estimator. Calculate your SE tax, QBI deduction, and quarterly set-aside instantly in your browser." />
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#f8fafc; color:#0f172a; padding:24px 16px; line-height:1.5; }
+    .wrap { max-width:640px; margin:0 auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:26px; box-shadow:0 6px 20px rgba(15,23,42,0.06); }
+    .badge { display:inline-block; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 6px; font-size:23px; color:#0f172a; letter-spacing:-0.02em; }
+    p.sub { margin:0 0 20px; font-size:13.5px; color:#475569; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:5px; }
+    input, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:14.5px; box-sizing:border-box; font-family:inherit; }
+    input:focus, select:focus { outline:none; border-color:#059669; box-shadow:0 0 0 3px rgba(5,150,105,0.14); }
+    .result { margin-top:20px; background:#0f172a; color:#ffffff; border-radius:12px; padding:20px; }
+    .res-label { font-size:11.5px; color:#94a3b8; text-transform:uppercase; font-weight:700; letter-spacing:0.04em; }
+    .big { font-size:36px; font-weight:800; color:#34d399; margin:6px 0; font-variant-numeric:tabular-nums; }
+    .detail { font-size:13px; color:#cbd5e1; }
+    .cta { margin-top:20px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:18px; font-size:13.5px; color:#064e3b; }
+    .cta ul { margin:10px 0 14px; padding-left:18px; }
+    .cta li { margin-bottom:4px; }
+    .cta a { display:inline-block; background:#059669; color:#ffffff; text-decoration:none; font-weight:700; padding:11px 18px; border-radius:9px; transition:background 0.15s; }
+    .cta a:hover { background:#047857; }
+    .foot { margin-top:16px; font-size:11.5px; color:#64748b; }
+    @media (max-width:540px){ .grid { grid-template-columns:1fr; } .wrap { padding:18px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">2026–2027 IRS RULES • 100% PRIVATE IN BROWSER</span>
+    <h1>Free 1099 Tax Surprise Estimator</h1>
+    <p class="sub">Estimate your Self-Employment tax (15.3% &times; 92.35%) and federal income tax bite after the 20% QBI deduction in 5 seconds. Zero signups, zero data uploaded.</p>
+    <div class="grid">
+      <div>
+        <label for="net1099">Projected Net 1099 Profit ($)</label>
+        <input type="number" id="net1099" value="40000" min="0" step="500" />
+      </div>
+      <div>
+        <label for="bracket">Your Marginal Federal Tax Bracket</label>
+        <select id="bracket">
+          <option value="0.12">12% Bracket</option>
+          <option value="0.22" selected>22% Bracket</option>
+          <option value="0.24">24% Bracket</option>
+          <option value="0.32">32% Bracket</option>
+          <option value="0.35">35% Bracket</option>
+        </select>
+      </div>
+    </div>
+    <div class="result">
+      <div class="res-label">Estimated Federal + Self-Employment Tax Bite</div>
+      <div class="big" id="outTotal">$0</div>
+      <div class="detail" id="outDetail"></div>
+    </div>
+    <div class="cta">
+      <strong>Need your exact penalty-free quarterly payment (with W-2 income &amp; State taxes)?</strong>
+      <ul>
+        <li>Exact 2026 &amp; 2027 IRS Brackets + W-2 Social Security Wage Cap ($184.5K / $192.3K)</li>
+        <li>Form 2210 Safe Harbor Penalty Shield (90% current vs. 100%/110% prior year)</li>
+        <li>Interactive S-Corp vs. LLC Reasonable Salary Breakeven Modeler</li>
+        <li>Schedule C Expense &amp; 2026 Split-Year Mileage Tracker (72.5&cent; H1 / 76&cent; H2) + CPA PDF</li>
+      </ul>
+      <a href="https://tripathian51.gumroad.com/l/quartersafe-us" target="_blank" rel="noopener">Get the Full Offline QuarterSafe US Suite &rarr;</a>
+    </div>
+    <div class="foot">Educational estimate only; not licensed CPA or legal advice. Runs 100% locally in your browser.</div>
+  </div>
+  <script>
+    (function () {
+      function calc() {
+        const net = Math.max(0, Number(document.getElementById('net1099').value) || 0);
+        const rate = Number(document.getElementById('bracket').value) || 0.22;
+        const se = net * 0.9235 * 0.153;
+        const halfSe = se * 0.5;
+        const qbi = Math.max(0, net - halfSe) * 0.20;
+        const fed = Math.max(0, net - halfSe - qbi) * rate;
+        const total = se + fed;
+        const pct = net > 0 ? ((total / net) * 100).toFixed(1) : '0.0';
+        document.getElementById('outTotal').textContent = '$' + Math.round(total).toLocaleString('en-US');
+        document.getElementById('outDetail').textContent =
+          'SE Tax: $' + Math.round(se).toLocaleString() +
+          '  •  Est. Fed Tax (after 20% QBI): $' + Math.round(fed).toLocaleString() +
+          '  •  Quarterly Set-Aside: $' + Math.round(total / 4).toLocaleString() + '/qtr (' + pct + '%)';
+      }
+      document.getElementById('net1099').addEventListener('input', calc);
+      document.getElementById('bracket').addEventListener('change', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>
